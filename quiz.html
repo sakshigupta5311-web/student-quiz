@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Quiz - Questions</title>
+    
+<head>
+
+    <title>Student Quiz - Questions</title>
+
+    <style>
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 12px;
+    }
+
+    form {
+        padding: 18px;
+        margin: 15px auto;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+}
+        
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #dbeafe, #eff6ff);
+    margin: 0;
+    padding: 30px 15px;
+    color: #333;
+}
+
+h1 {
+    text-align: center;
+    color: #1e40af;
+    font-size: 34px;
+}
+
+form {
+    background-color: white;
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+h2 {
+    color: #2563eb;
+    font-size: 19px;
+    margin-top: 25px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+input[type="radio"] {
+    margin: 10px;
+    cursor: pointer;
+    accent-color: #2563eb;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #ddd;
+    margin: 25px 0;
+}
+
+button {
+    background-color: #2563eb;
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1e3a8a;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+    </style>
+
+</head>
+
+</head>
+
+
+<script>
+
+function updateProgress() {
+
+    var answered = 0;
+
+    for (var i = 1; i <= 10; i++) {
+
+        var selected = document.querySelector(
+            'input[name="q' + i + '"]:checked'
+        );
+
+        if (selected) {
+            answered++;
+        }
+
+    }
+
+    document.getElementById("progress-text").innerHTML =
+        answered + " / 10 Questions Answered";
+
+    document.getElementById("progress-fill").style.width =
+        (answered / 10) * 100 + "%";
+
+}
+
+document.querySelectorAll('input[type="radio"]').forEach(function(input) {
+    input.addEventListener("change", updateProgress);
+});
+
+
+function calculateScore(event) {
+
+    event.preventDefault();
+
+    var correctAnswers = {
+        q1: "HTML",
+        q2: "CSS",
+        q3: "JavaScript",
+        q4: "Hyper Text Markup Language",
+        q5: "a",
+        q6: "img",
+        q7: "h1",
+        q8: "src",
+        q9: "ul",
+        q10: "tr"
+    };
+
+    var score = 0;
+    var userAnswers = {};
+
+    for (var i = 1; i <= 10; i++) {
+
+        var selected = document.querySelector(
+            'input[name="q' + i + '"]:checked'
+        );
+
+       if (selected) {
+
+    userAnswers["q" + i] = selected.value;
+
+    if (selected.value === correctAnswers["q" + i]) {
+        score++;
+    }
+
+}
+
+    }
+
+    sessionStorage.setItem("quizMarks", score);
+    sessionStorage.setItem(
+    "userAnswers",
+    JSON.stringify(userAnswers)
+);
+
+sessionStorage.setItem(
+    "correctAnswers",
+    JSON.stringify(correctAnswers)
+);
+
+    window.location.href = "result.html";
+
+}
+
+</script>
+
+
+
+
+<body>
+
+    <h1>Student Knowlege Quiz</h1>
+     <div class="progress-container">
+
+    <p id="progress-text">0 / 10 Questions Answered</p>
+
+    <div class="progress-bar">
+        <div id="progress-fill"></div>
+    </div>
+
+</div>
+
+    <p>Answer all 10 questions carefully.</p>
+
+    <p>Total Questions: 10</p>
+    <p>Marks per Question: 1</p>
+    <p>Total Marks: 10</p>
+
+    <hr>
+
+    <form onsubmit="return calculateScore(event)">
+
+        <h2>Question 1</h2>
+        <p>Which language creates the structure of a website?</p>
+
+        <input type="radio" name="q1" value="HTML" required> HTML<br>
+        <input type="radio" name="q1" value="CSS"> CSS<br>
+        <input type="radio" name="q1" value="Java"> Java<br>
+        <input type="radio" name="q1" value="Python"> Python<br>
+
+        <hr>
+
+        <h2>Question 2</h2>
+        <p>Which language is used to style a website?</p>
+
+        <input type="radio" name="q2" value="HTML" required> HTML<br>
+        <input type="radio" name="q2" value="CSS"> CSS<br>
+        <input type="radio" name="q2" value="Java"> Java<br>
+        <input type="radio" name="q2" value="Python"> Python<br>
+
+        <hr>
+
+        <h2>Question 3</h2>
+        <p>Which language adds interactivity to a website?</p>
+
+        <input type="radio" name="q3" value="Java" required> Java<br>
+        <input type="radio" name="q3" value="C"> C<br>
+        <input type="radio" name="q3" value="JavaScript"> JavaScript<br>
+        <input type="radio" name="q3" value="SQL"> SQL<br>
+
+        <hr>
+
+        <h2>Question 4</h2>
+        <p>What does HTML stand for?</p>
+
+        <input type="radio" name="q4" value="Hyper Text Markup Language" required> Hyper Text Markup Language<br>
+        <input type="radio" name="q4" value="High Text Machine Language"> High Text Machine Language<br>
+        <input type="radio" name="q4" value="Hyper Transfer Markup Language"> Hyper Transfer Markup Language<br>
+        <input type="radio" name="q4" value="Home Tool Markup Language"> Home Tool Markup Language<br>
+
+        <hr>
+
+        <h2>Question 5</h2>
+        <p>Which HTML tag is used to create a hyperlink?</p>
+
+        <input type="radio" name="q5" value="img" required> &lt;img&gt;<br>
+        <input type="radio" name="q5" value="a"> &lt;a&gt;<br>
+        <input type="radio" name="q5" value="p"> &lt;p&gt;<br>
+        <input type="radio" name="q5" value="h1"> &lt;h1&gt;<br>
+
+        <hr>
+
+        <h2>Question 6</h2>
+        <p>Which tag is used to insert an image in HTML?</p>
+
+        <input type="radio" name="q6" value="image" required> &lt;image&gt;<br>
+        <input type="radio" name="q6" value="pic"> &lt;pic&gt;<br>
+        <input type="radio" name="q6" value="img"> &lt;img&gt;<br>
+        <input type="radio" name="q6" value="src"> &lt;src&gt;<br>
+
+        <hr>
+
+        <h2>Question 7</h2>
+        <p>Which tag creates the largest heading in HTML?</p>
+
+        <input type="radio" name="q7" value="h6" required> &lt;h6&gt;<br>
+        <input type="radio" name="q7" value="head"> &lt;head&gt;<br>
+        <input type="radio" name="q7" value="h1"> &lt;h1&gt;<br>
+        <input type="radio" name="q7" value="heading"> &lt;heading&gt;<br>
+
+        <hr>
+
+        <h2>Question 8</h2>
+        <p>Which attribute is used to provide an image path?</p>
+
+        <input type="radio" name="q8" value="href" required> href<br>
+        <input type="radio" name="q8" value="src"> src<br>
+        <input type="radio" name="q8" value="alt"> alt<br>
+        <input type="radio" name="q8" value="link"> link<br>
+
+        <hr>
+
+        <h2>Question 9</h2>
+        <p>Which tag is used to create an unordered list?</p>
+
+        <input type="radio" name="q9" value="ol" required> &lt;ol&gt;<br>
+        <input type="radio" name="q9" value="ul"> &lt;ul&gt;<br>
+        <input type="radio" name="q9" value="li"> &lt;li&gt;<br>
+        <input type="radio" name="q9" value="list"> &lt;list&gt;<br>
+
+        <hr>
+
+        <h2>Question 10</h2>
+        <p>Which HTML tag is used to create a table row?</p>
+
+        <input type="radio" name="q10" value="td" required> &lt;td&gt;<br>
+        <input type="radio" name="q10" value="th"> &lt;th&gt;<br>
+        <input type="radio" name="q10" value="tr"> &lt;tr&gt;<br>
+        <input type="radio" name="q10" value="table"> &lt;table&gt;<br>
+
+        <hr>
+
+        <button type="submit">Submit Quiz</button>
+
+    </form>
+
+    <br>
+
+    <a href="index.html">Back to Home</a>
+
+</body>
+
+</html>

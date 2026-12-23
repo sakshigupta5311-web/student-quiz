@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Idea Lab-1 project on observing environmental conservation systems and behaviours in educational institutions.">
+<title>Green Campus | IDEA LAB-1</title>
+<style>
+:root{--green:#1d6b4d;--deep:#123d30;--mint:#e9f5ed;--lime:#c9e8a4;--ink:#19332a;--muted:#60756b;--paper:#fbfdf9;--line:#dce9df}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+a{color:inherit}.wrap{width:min(1120px,92%);margin:auto}.nav{position:sticky;top:0;z-index:10;background:#fbfdf9eF;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.navin{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:850;letter-spacing:.02em;color:var(--deep);text-decoration:none}.brand span{color:var(--green)}.links{display:flex;gap:22px;align-items:center}.links a{text-decoration:none;font-size:.9rem;color:var(--muted)}.links a:hover{color:var(--green)}.menu{display:none;border:1px solid var(--line);background:white;border-radius:10px;padding:8px 12px}
+.hero{background:radial-gradient(circle at 82% 20%,#bfe3a3 0,transparent 25%),linear-gradient(125deg,#103c2f,#1c684a 70%,#448b5b);color:white;padding:92px 0 84px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:45px}.eyebrow{text-transform:uppercase;letter-spacing:.17em;font-size:.75rem;font-weight:800;color:#d6efbd}.hero h1{font-size:clamp(2.7rem,6vw,5.4rem);line-height:1.02;letter-spacing:-.055em;margin:18px 0}.hero p{font-size:1.12rem;color:#e4f2e8;max-width:650px}.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.pill{border:1px solid #ffffff55;background:#ffffff12;border-radius:99px;padding:7px 13px;font-size:.84rem}.hero-art{min-height:300px;display:grid;place-items:center;position:relative}.orb{width:min(310px,75vw);aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#d5efb4,#7bbd78);display:grid;place-items:center;box-shadow:0 25px 70px #082c2055;position:relative}.orb:before,.orb:after{content:"";position:absolute;border:1px solid #ffffff85;border-radius:50%;inset:20px}.orb:after{inset:-22px}.leaf{font-size:8rem;filter:drop-shadow(0 12px 8px #245b3540)}
+section{padding:76px 0}.section-head{max-width:700px;margin-bottom:32px}.kicker{color:var(--green);font-size:.75rem;font-weight:850;letter-spacing:.16em;text-transform:uppercase}.section-head h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.04em;margin:9px 0 12px}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:23px;box-shadow:0 8px 25px #173c2610}.card h3{margin:8px 0;font-size:1.1rem}.card p{margin:0;color:var(--muted);font-size:.95rem}.icon{width:42px;height:42px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:1.3rem}.split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.soft{background:var(--mint)}.statement{font-size:1.35rem;line-height:1.5;font-weight:650;color:var(--deep);border-left:4px solid #8ebd70;padding:6px 0 6px 20px}.list{padding-left:20px;color:var(--muted)}.list li{margin:9px 0}.number{font-size:2rem;font-weight:850;color:var(--green);line-height:1}.system{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.system-item{display:flex;gap:12px;align-items:flex-start;background:white;border:1px solid var(--line);border-radius:14px;padding:16px}.system-item b{display:block}.system-item span{font-size:.9rem;color:var(--muted)}.objective{display:flex;gap:13px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line)}.check{color:var(--green);font-weight:900;font-size:1.15rem}.steps{counter-reset:step;display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{background:white;border:1px solid var(--line);border-radius:16px;padding:20px}.step:before{counter-increment:step;content:"0" counter(step);font-size:.8rem;font-weight:900;color:var(--green);letter-spacing:.1em}.step h3{margin:8px 0}.step p{margin:0;color:var(--muted);font-size:.94rem}.cta{background:var(--deep);color:white;border-radius:24px;padding:34px;display:flex;align-items:center;justify-content:space-between;gap:25px}.cta p{color:#d5e8dc;margin:6px 0 0}.btn{display:inline-block;background:var(--lime);color:var(--deep);font-weight:800;text-decoration:none;padding:12px 18px;border-radius:99px;white-space:nowrap}.refs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.refs a{color:var(--green);overflow-wrap:anywhere}.footer{background:#0d2e24;color:#d9e9dd;padding:28px 0;font-size:.9rem}.footer-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.small{font-size:.85rem;color:var(--muted)}
+@media(max-width:760px){.hero-grid,.split{grid-template-columns:1fr}.hero{padding:65px 0}.hero-art{min-height:220px}.orb{width:210px}.leaf{font-size:6rem}.grid,.steps{grid-template-columns:1fr 1fr}.links{display:none;position:absolute;top:69px;left:0;right:0;background:var(--paper);padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu{display:block}.cta{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.grid,.steps,.system,.refs{grid-template-columns:1fr}section{padding:56px 0}.hero h1{font-size:2.8rem}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap navin">
+<a class="brand" href="#home">GREEN<span>CAMPUS</span></a>
+<nav class="links" id="links"><a href="#overview">Overview</a><a href="#problem">Problem</a><a href="#existing">Existing system</a><a href="#solution">Objectives</a><a href="#references">References</a></nav>
+<button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+<div><div class="eyebrow">IDEA LAB-1 · Innovation Design Engineering and Apply</div>
+<h1>Small habits.<br>Greener campuses.</h1>
+<p>Observing existing environmental conservation systems and behaviours in educational institutions—and identifying ways to encourage students to protect the environment.</p>
+<div class="meta"><span class="pill">Domain: Education</span><span class="pill">Theme: Environment</span><span class="pill">Academic year: 2026–27</span></div>
+</div><div class="hero-art" aria-hidden="true"><div class="orb"><div class="leaf">🌱</div></div></div>
+</div></section>
+
+<section id="overview"><div class="wrap"><div class="section-head"><div class="kicker">01 · Project overview</div><h2>Learning to care for our environment</h2><p>This project observes environmental conservation practices in schools and colleges, focusing on everyday systems and student behaviour.</p></div>
+<div class="grid">
+<article class="card"><div class="icon">♻️</div><h3>Waste management</h3><p>Observe waste collection, separate wet and dry waste bins, and recycling practices.</p></article>
+<article class="card"><div class="icon">💧</div><h3>Water conservation</h3><p>Look at water-saving tips and habits that help reduce unnecessary water use.</p></article>
+<article class="card"><div class="icon">⚡</div><h3>Energy saving</h3><p>Understand electricity-saving practices within educational institutions.</p></article>
+</div></div></section>
+
+<section class="soft" id="problem"><div class="wrap split"><div><div class="section-head"><div class="kicker">02 · The challenge</div><h2>Why does this matter?</h2></div><p class="statement">Environmental conservation is essential for maintaining a healthy environment, but many students are unaware of proper conservation practices.</p></div>
+<div class="card"><h3>Problem statement</h3><p>Improper waste disposal, excessive use of plastic, and wastage of water and electricity create environmental problems in educational institutions.</p><h3 style="margin-top:22px">Problem definition</h3><p>To study and observe existing environmental conservation systems and behaviours in educational institutions and identify ways to improve students’ awareness and participation in protecting the environment.</p></div></div></section>
+
+<section><div class="wrap"><div class="section-head"><div class="kicker">03 · Abstract & introduction</div><h2>Understanding conservation</h2></div><div class="split">
+<div class="card"><h3>Abstract</h3><p>This project focuses on observing environmental conservation practices in schools and colleges. It examines waste management, water conservation, energy saving, and the use of eco-friendly materials to understand existing practices and encourage sustainable behaviour among students.</p></div>
+<div class="card"><h3>Introduction</h3><p>Environmental conservation means protecting natural resources such as water, air, soil, forests, and wildlife. Educational institutions play an important role in developing environmental awareness and encouraging students to adopt eco-friendly habits.</p></div>
+</div></div></section>
+
+<section class="soft" id="existing"><div class="wrap"><div class="section-head"><div class="kicker">04 · Observation</div><h2>What exists on campus today?</h2><p>The project identifies these existing environmental conservation systems in educational institutions.</p></div>
+<div class="system">
+<div class="system-item"><div class="icon">🗑️</div><div><b>Dustbins</b><span>Bins for waste collection.</span></div></div>
+<div class="system-item"><div class="icon">🟢</div><div><b>Wet and dry waste bins</b><span>Separate bins for different waste types.</span></div></div>
+<div class="system-item"><div class="icon">🚰</div><div><b>Water-saving tips</b><span>Guidance to reduce water wastage.</span></div></div>
+<div class="system-item"><div class="icon">🌳</div><div><b>Plantation and gardening</b><span>Activities that add and care for greenery.</span></div></div>
+<div class="system-item"><div class="icon">💡</div><div><b>Electricity-saving practices</b><span>Habits that help conserve energy.</span></div></div>
+<div class="system-item"><div class="icon">📢</div><div><b>Awareness campaigns</b><span>Posters and campaigns about conservation.</span></div></div>
+</div></div></section>
+
+<section><div class="wrap"><div class="section-head"><div class="kicker">05 · Literature review</div><h2>Learning approaches and environmental awareness</h2><p>The presentation highlights learning practices alongside activities that encourage environmental responsibility.</p></div>
+<div class="grid">
+<article class="card"><div class="number">01</div><h3>Blended learning</h3><p>Combines classroom teaching with digital learning activities.</p></article>
+<article class="card"><div class="number">02</div><h3>Universal Design for Learning</h3><p>Promotes multiple ways to access content and participate.</p></article>
+<article class="card"><div class="number">03</div><h3>Formative assessment</h3><p>Timely feedback helps students identify learning gaps.</p></article>
+<article class="card"><div class="number">04</div><h3>Environmental activities</h3><p>Recycling, tree plantation, rainwater harvesting, and awareness campaigns encourage protection of the environment.</p></article>
+<article class="card"><div class="number">05</div><h3>Responsible habits</h3><p>Previous studies highlight that environmental education helps students develop responsible habits.</p></article>
+</div></div></section>
+
+<section class="soft" id="solution"><div class="wrap"><div class="section-head"><div class="kicker">06 · Proposed solution</div><h2>Make conservation a shared campus habit</h2><p>Introduce an improved environmental awareness system through student participation, proper waste segregation, recycling activities, water and electricity conservation, and regular environmental awareness campaigns.</p></div>
+<div class="split"><div class="card"><h3>Project objectives</h3>
+<div class="objective"><span class="check">✓</span><span>To observe existing environmental conservation practices.</span></div>
+<div class="objective"><span class="check">✓</span><span>To identify environmental problems in educational institutions.</span></div>
+<div class="objective"><span class="check">✓</span><span>To understand students’ environmental behaviours.</span></div>
+<div class="objective"><span class="check">✓</span><span>To promote waste management and recycling.</span></div>
+<div class="objective"><span class="check">✓</span><span>To encourage sustainable habits among students.</span></div>
+</div><div><h3>How the proposed approach works</h3><div class="steps">
+<div class="step"><h3>Observe</h3><p>Study the existing conservation systems and student behaviours.</p></div>
+<div class="step"><h3>Participate</h3><p>Encourage waste segregation, recycling, and resource-saving activities.</p></div>
+<div class="step"><h3>Spread awareness</h3><p>Use regular environmental awareness campaigns to promote sustainable habits.</p></div>
+</div></div></div></div></section>
+
+<section><div class="wrap split"><div><div class="section-head"><div class="kicker">07 · Technical requirements</div><h2>Tools and resources</h2></div><ul class="list"><li>Smartphone, tablet, or computer.</li><li>Internet access where available.</li><li>Web-based learning hub or existing LMS.</li><li>Organised digital resources.</li></ul></div><div class="card"><div class="icon">💻</div><h3>Digital support</h3><p>The presentation identifies digital devices, internet access where available, and organised resources through a web-based learning hub or existing learning management system as technical requirements.</p></div></div></section>
+
+<section class="soft"><div class="wrap"><div class="cta"><div><div class="kicker" style="color:#c9e8a4">Conclusion</div><h2 style="margin:6px 0 0;font-size:clamp(1.7rem,3vw,2.4rem)">A cleaner, greener, more sustainable environment.</h2><p>Environmental conservation is everyone’s responsibility. Observing existing systems and encouraging eco-friendly practices can help educational institutions build a sustainable environment.</p></div><a class="btn" href="#home">Back to top ↑</a></div></div></section>
+
+<section id="references"><div class="wrap"><div class="section-head"><div class="kicker">08 · References</div><h2>Sources listed in the presentation</h2></div><div class="refs">
+<div class="card"><b>NCERT</b><p class="small">Environmental Education Resources.</p></div>
+<div class="card"><b>Ministry of Environment, Forest and Climate Change (India)</b><p class="small"><a href="https://www.moef.gov.in/" target="_blank" rel="noopener">www.moef.gov.in</a></p></div>
+<div class="card"><b>United Nations Environment Programme (UNEP)</b><p class="small"><a href="https://www.unep.org/" target="_blank" rel="noopener">www.unep.org</a></p></div>
+</div></div></section>
+</main>
+<footer class="footer"><div class="wrap footer-in"><span><b>IDEA LAB-1</b> · Domain: Education · Theme: Environment</span><span>Presented by Sakshi Gupta · Roll No. 50 · Course code: 12122110</span></div></footer>
+<script>
+const menu=document.getElementById('menu'),links=document.getElementById('links');
+menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
+</script>
+</body></html>
